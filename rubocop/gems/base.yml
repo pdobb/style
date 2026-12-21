@@ -1,0 +1,11 @@
+AllCops:
+  DisplayStyleGuide: true
+  ExtraDetails: true
+  NewCops: enable
+  UseCache: true
+  Exclude:
+    # Rubocop Defaults
+    - "tmp/**/*"
+    - ".git/**/*"
+    # Custom additions
+    - "script/**/*"

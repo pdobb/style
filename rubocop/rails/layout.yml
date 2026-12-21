@@ -1,0 +1,223 @@
+Layout/ClassStructure:
+  # Establish a convention for code order within classes.
+  Enabled: true
+  AutoCorrect: false
+  Categories:
+    module_inclusion:
+      - extend
+      - include
+      - prepend
+    callbacks:
+      - before_validation
+      - after_validation
+      - before_save
+      - around_save
+      - before_create
+      - around_create
+      - after_create
+      - before_update
+      - around_update
+      - after_update
+      - after_save
+      - before_destroy
+      - around_destroy
+      - after_destroy
+      - after_commit
+      - after_rollback
+      - after_initialize
+      - after_find
+    public_attribute_macros:
+      - attr_accessor
+      - attr_reader
+      - attr_writer
+      - serialize
+    associations:
+      - belongs_to
+      - has_one
+      - has_many
+      - has_and_belongs_to_many
+      - accepts_nested_attributes_for
+    validations:
+      - validates
+      - validates_associated
+      - validates_with
+      - validates_each
+    scopes:
+      - scope
+    concerning_blocks:
+      - concerning
+  ExpectedOrder:
+    - constants
+    - module_inclusion
+    - callbacks
+    - associations
+    - validations
+    - public_delegate
+    - scopes
+    - public_class_methods
+    # - public_attribute_macros
+    - initializer
+    - public_methods
+    - protected_attribute_macros
+    - protected_methods
+    - private_attribute_macros
+    - private_delegate
+    - private_methods
+    - concerning_blocks
+
+Layout/DotPosition:
+  # Prefer leading dots for multi-line method chaining. This improves
+  # grep-ability of calls to a specific method as it removes variability.
+  #   # Good
+  #   my_method
+  #     .my_other_method # 👀 Can still reliably grep on `.my_other_method`
+  EnforcedStyle: leading
+
+Layout/EndOfLine:
+  # Require unix-style line endings.
+  EnforcedStyle: lf
+
+Layout/FirstArrayElementIndentation:
+  # Treat Arrays in multi-line method calls the same as multi-line Arrays.
+  #   and_in_a_method_call([
+  #     :no_difference
+  #   ])
+  EnforcedStyle: consistent
+
+Layout/FirstArrayElementLineBreak:
+  # Example:
+  #   [
+  #     :a, # ...
+  Enabled: true
+
+Layout/FirstHashElementIndentation:
+  # Treat Hash in method call the same as multi-line Arrays.
+  # Example:
+  #   hash = {
+  #     key: :value
+  #   }
+  #   and_in_a_method_call({
+  #     no: :difference
+  #   })
+  EnforcedStyle: consistent
+
+Layout/FirstHashElementLineBreak:
+  # Example:
+  #   {
+  #     a: 1, # ...
+  Enabled: true
+
+Layout/FirstMethodArgumentLineBreak:
+  # Require line break before the first argument in a multi-line method call.
+  # Example:
+  #   my_method(
+  #     a: 1,
+  #     # ...
+  Enabled: true
+  # Example:
+  #   my_method(a: 1, {
+  #     b: 2,
+  #     # ...
+  #   })
+  AllowMultilineFinalElement: true
+  AllowedMethods:
+    - t
+    - safe_join
+
+Layout/FirstMethodParameterLineBreak:
+  # Require a line break before the first parameter in a multi-line method
+  # parameter definition.
+  # Example:
+  #   my_method(
+  #     foo,
+  #     # ...
+  #   )
+  Enabled: true
+  # Example:
+  #   my_method(foo, bar = {
+  #     a: 1,
+  #     # ...
+  #   })
+  AllowMultilineFinalElement: true
+
+Layout/FirstParameterIndentation:
+  # The first parameter should always be indented one step more than the
+  # preceding line. e.g.
+  #   def my_method(
+  #     my_arg1
+  #   )
+  Enabled: true
+
+Layout/HeredocArgumentClosingParenthesis:
+  # Require closing parentheses to be after opening of HEREDOC tags.
+  # Example:
+  #   foo(<<-SQL.squish)
+  #     bar
+  #   SQL
+  Enabled: true
+
+Layout/LineContinuationSpacing:
+  # Don't allow spaces between preceding text and the line continuation
+  # character (`\`).
+  # Example:
+  #   "a"\
+  #   "b"
+  EnforcedStyle: no_space
+
+Layout/LineLength:
+  # Soft limit: 80 characters (use a "ruler" guide!). Hard limit: 100 chars.
+  # See: https://rubystyle.guide/#max-line-length
+  Max: 100
+  Exclude:
+    - Gemfile
+    - config/environments/*.rb
+    - config/routes.rb
+    - db/seeds.rb
+  AllowedPatterns:
+    # Exempt showing example output in comments (e.g. in YARD docs).
+    - !ruby/regexp /\A *#.*# => /
+
+Layout/MultilineAssignmentLayout:
+  Enabled: true
+  SupportedTypes:
+    - block
+    - case
+    - class
+    - if
+    # - kwbegin
+    - module
+
+Layout/MultilineArrayLineBreaks:
+  # Require each item in a multi-line Array to start on a separate line.
+  # Example:
+  #   [
+  #     # ...
+  #     c
+  #   ]
+  Enabled: true
+  Exclude:
+    - db/seeds.rb
+
+Layout/MultilineHashKeyLineBreaks:
+  # Require each key in a multi-line Hash to start on a separate line.
+  # Example:
+  #   {
+  #     # ...
+  #     c: 3
+  #   }
+  Enabled: true
+
+Layout/MultilineMethodCallIndentation:
+  # Example:
+  #   while my_object
+  #           .my_method
+  EnforcedStyle: indented_relative_to_receiver
+
+Layout/MultilineMethodDefinitionBraceLayout:
+  # The closing brace of a multi-line method definition must be on the line
+  # after the last parameter of the definition. e.g.
+  #   def my_method(
+  #     my_arg1,
+  #     my_arg2,
+  #   )
+  EnforcedStyle: new_line

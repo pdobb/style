@@ -1,0 +1,10 @@
+Lint/HeredocMethodCallPosition:
+  # Prefer to locate method calls on the end of the opening heredoc statement.
+  Enabled: true
+
+Lint/UselessAccessModifier:
+  ContextCreatingMethods:
+    - concerning
+
+Lint/Void:
+  CheckForMethodsWithNoSideEffects: true

@@ -1,0 +1,3 @@
+# ThreadSafety cop settings for Rails apps that load rubocop-thread_safety.
+# Add department overrides here as they come up.
+{}

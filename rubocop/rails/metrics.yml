@@ -1,0 +1,55 @@
+Metrics/AbcSize:
+  Exclude:
+    - db/migrate/*.rb
+
+Metrics/BlockLength:
+  # Ignore common sources of false positives.
+  AllowedMethods:
+    - ips # Benchmarking
+    - new
+  Exclude:
+    - config/initializers/*.rb
+    - config/environments/*.rb
+    - config/routes.rb
+    - db/migrate/*.rb
+    - db/seeds.rb
+    - lib/tasks/**/*.rake
+    - test/**/*
+
+Metrics/ClassLength:
+  # Ignore common sources of false positives. Especially when using multi-line
+  # Arrays, Hashes, heredocs, and/or method calls.
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
+  Exclude:
+    - test/**/*.rb
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - db/migrate/*.rb
+
+Metrics/MethodLength:
+  # Ignore common sources of false positives. Especially when using multi-line
+  # Arrays, Hashes, heredocs, and/or method calls.
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
+  AllowedMethods:
+    - create
+    - update
+  Exclude:
+    - db/migrate/*.rb
+
+Metrics/ModuleLength:
+  # Ignore common sources of false positives. Especially when using multi-line
+  # Arrays, Hashes, heredocs, and/or method calls.
+  CountAsOne:
+    - array
+    - hash
+    - heredoc
+    - method_call
